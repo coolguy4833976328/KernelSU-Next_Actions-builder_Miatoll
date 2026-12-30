@@ -159,6 +159,18 @@ jobs:
           "
           
           make O=out $CC_ARGS vendor/xiaomi/miatoll_defconfig
+          scripts/config --file out/.config --enable CONFIG_TTY
+          scripts/config --file out/.config --enable CONFIG_USB_SUPPORT
+          scripts/config --file out/.config --enable CONFIG_USB
+          scripts/config --file out/.config --enable CONFIG_USB_SERIAL
+          scripts/config --file out/.config --enable CONFIG_USB_SERIAL_GENERIC
+          scripts/config --file out/.config --enable CONFIG_USB_SERIAL_CH341
+          scripts/config --file out/.config --enable CONFIG_USB_SERIAL_CP210X
+          scripts/config --file out/.config --enable CONFIG_USB_SERIAL_FTDI_SIO
+          scripts/config --file out/.config --enable CONFIG_USB_ACM
+          make O=out $CC_ARGS olddefconfig
+          grep -E "CONFIG_USB=|CONFIG_USB_SUPPORT=|CONFIG_USB_SERIAL|CONFIG_USB_ACM" out/.config
+          grep -q "^CONFIG_USB_SERIAL_CH341=y" out/.config || exit 1
           make -j$(nproc --all) O=out $CC_ARGS all || {
             echo "::error::Build failed in parallel mode! Rerunning with -j1 to isolate exact compiler error:"
             make -j1 O=out $CC_ARGS all
