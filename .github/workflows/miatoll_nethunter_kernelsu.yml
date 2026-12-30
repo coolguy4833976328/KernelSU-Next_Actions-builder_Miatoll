@@ -124,6 +124,14 @@ jobs:
           echo "CONFIG_USB_CONFIGFS_F_HID=y" >> $DEFCONFIG
           echo "CONFIG_USB_CONFIGFS_MASS_STORAGE=y" >> $DEFCONFIG
 
+          # 6. USB-to-Serial Bridges (CH340/CH341, CP210x, FTDI, CDC-ACM)
+          echo "CONFIG_USB_SERIAL=y" >> $DEFCONFIG
+          echo "CONFIG_USB_SERIAL_GENERIC=y" >> $DEFCONFIG
+          echo "CONFIG_USB_SERIAL_CH341=y" >> $DEFCONFIG
+          echo "CONFIG_USB_SERIAL_CP210X=y" >> $DEFCONFIG
+          echo "CONFIG_USB_SERIAL_FTDI_SIO=y" >> $DEFCONFIG
+          echo "CONFIG_USB_ACM=y" >> $DEFCONFIG
+
       - name: Build Miatoll kernel
         run: |
           cd $GITHUB_WORKSPACE/kernel_workspace/android-kernel
